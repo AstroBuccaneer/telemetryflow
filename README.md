@@ -19,3 +19,5 @@ A satellite telemetry data engineering pipeline built with Python, pandas and Po
 - Day 8: Operational alerting with thresholds, escalation, alert grouping, and silent-satellite detection; all planted scenarios detected. [Notes](docs/day08-notes.md)
 
 - Day 9: SQL analytics using JOINs, window functions (LAG), CTEs, DISTINCT ON, time bucketing, and HAVING. [Notes](docs/day09-notes.md)
+
+- Day 10: Streamlit monitoring dashboard with KPIs, alerts, telemetry trends, fleet status, pipeline health, and data quality. [Notes](docs/day10-notes.md) · [Dashboard (PDF)](docs/images/dashboard.pdf)
