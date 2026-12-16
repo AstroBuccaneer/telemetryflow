@@ -9,3 +9,5 @@ A satellite telemetry data engineering pipeline built with Python, pandas and Po
 - Day 3: Validation layer with 4 checks and severity levels; caught all 23 planted issues. [Notes](docs/day03-notes.md)
 
 - Day 4: Cleaning pipeline producing a processed layer (deduplication, type conversion, UTC timestamps, derived latency); reconciled 170 → 165 rows. [Notes](docs/day04-notes.md)
+
+- Day 5: PostgreSQL schema with raw and processed layers, enforced by CHECK, FOREIGN KEY, and composite PRIMARY KEY constraints. [Notes](docs/day05-notes.md)
