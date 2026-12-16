@@ -15,3 +15,5 @@ A satellite telemetry data engineering pipeline built with Python, pandas and Po
 - Day 6: Python loader into PostgreSQL using transactions, upserts, and parameterized queries; idempotent reloads verified. [Notes](docs/day06-notes.md)
 
 - Day 7: Pipeline orchestration script with run tracking, per-step metrics, and data quality issues stored in PostgreSQL; failure handling verified. [Notes](docs/day07-notes.md)
+
+- Day 8: Operational alerting with thresholds, escalation, alert grouping, and silent-satellite detection; all planted scenarios detected. [Notes](docs/day08-notes.md)

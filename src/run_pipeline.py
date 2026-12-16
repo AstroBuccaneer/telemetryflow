@@ -1,5 +1,8 @@
 import time
+
 import psycopg
+
+from alerts import detect_alerts
 from clean import clean
 from load import DB_CONNINFO, build_insert, load_processed_table, load_raw_table, to_db_rows
 from validate import RAW_PATH, load_raw, validate
@@ -9,6 +12,11 @@ PIPELINE_NAME = "telemetryflow_batch"
 ISSUE_COLUMNS = [
     "run_id", "source_row", "satellite_id", "measured_at",
     "check_name", "column_name", "bad_value", "severity",
+]
+
+ALERT_COLUMNS = [
+    "run_id", "satellite_id", "alert_type", "severity", "first_seen_at",
+    "last_seen_at", "reading_count", "worst_value", "threshold", "message",
 ]
 
 
@@ -60,6 +68,17 @@ def save_issues(conn, run_id, issues):
                         to_db_rows(df, ISSUE_COLUMNS))
 
 
+def save_alerts(conn, run_id, alerts):
+    """Store this run's alerts in the database."""
+    if alerts.empty:
+        return
+    df = alerts.copy()
+    df.insert(0, "run_id", run_id)
+    with conn.cursor() as cur:
+        cur.executemany(build_insert("telemetry_alerts", ALERT_COLUMNS),
+                        to_db_rows(df, ALERT_COLUMNS))
+
+
 def run():
     # The tracker connection commits every statement immediately (autocommit),
     # so the run record survives even if the data load fails and rolls back.
@@ -80,15 +99,20 @@ def run():
             record_metric(tracker, run_id, "clean", started, len(raw_df), len(processed_df))
 
             started = time.perf_counter()
+            alerts = detect_alerts(processed_df)
+            record_metric(tracker, run_id, "alerts", started, len(processed_df), len(alerts))
+
+            started = time.perf_counter()
             with psycopg.connect(DB_CONNINFO) as conn:
                 load_raw_table(conn, raw_df, RAW_PATH.name)
                 load_processed_table(conn, processed_df)
                 save_issues(conn, run_id, issues)
+                save_alerts(conn, run_id, alerts)
             record_metric(tracker, run_id, "load", started, len(processed_df), len(processed_df))
 
             finish_run(tracker, run_id, "SUCCESS", len(raw_df), len(processed_df), len(issues))
             print(f"Run {run_id} SUCCESS: {len(raw_df)} rows in, {len(processed_df)} rows out, "
-                  f"{len(issues)} issues")
+                  f"{len(issues)} issues, {len(alerts)} alerts")
         except Exception as exc:
             finish_run(tracker, run_id, "FAILED", error_message=f"{type(exc).__name__}: {exc}")
             print(f"Run {run_id} FAILED: {exc}")

@@ -2,6 +2,7 @@
 -- Run with: psql -d telemetryflow -f sql/run_tracking.sql
 -- Safe to re-run: tables are dropped and rebuilt (run history is cleared).
 
+DROP TABLE IF EXISTS telemetry_alerts;
 DROP TABLE IF EXISTS pipeline_metrics;
 DROP TABLE IF EXISTS data_quality_issues;
 DROP TABLE IF EXISTS pipeline_runs;
@@ -42,4 +43,20 @@ CREATE TABLE pipeline_metrics (
     rows_in      INTEGER,
     rows_out     INTEGER,
     recorded_at  TIMESTAMPTZ   NOT NULL DEFAULT now()
+);
+
+-- Operational alerts: one row per satellite per problem, per run (Day 8).
+CREATE TABLE telemetry_alerts (
+    alert_id       BIGSERIAL     PRIMARY KEY,
+    run_id         BIGINT        NOT NULL REFERENCES pipeline_runs (run_id),
+    satellite_id   VARCHAR(20)   NOT NULL,
+    alert_type     VARCHAR(30)   NOT NULL,
+    severity       VARCHAR(10)   NOT NULL CHECK (severity IN ('warning', 'critical')),
+    first_seen_at  TIMESTAMPTZ   NOT NULL,
+    last_seen_at   TIMESTAMPTZ   NOT NULL,
+    reading_count  INTEGER       NOT NULL,
+    worst_value    NUMERIC(10,2),
+    threshold      NUMERIC(10,2),
+    message        TEXT          NOT NULL,
+    created_at     TIMESTAMPTZ   NOT NULL DEFAULT now()
 );
