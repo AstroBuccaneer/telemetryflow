@@ -2,8 +2,10 @@
 A satellite telemetry data engineering pipeline built with Python, pandas and PostgreSQL, using synthetic data only.
 
 ## Progress
-- Day 1: Synthetic telemetry generator (3 satellites, 7 metrics, reproducible with a seed).
+- Day 1: Synthetic telemetry generator (3 satellites, 7 metrics, reproducible with a seed). [Notes](docs/day01-notes.md)
 
-- Day 2: Injected 5 realistic data quality issues (duplicates, invalid values, failing battery, signal loss, late batches).
+- Day 2: Injected 5 realistic data quality issues (duplicates, invalid values, failing battery, signal loss, late batches). [Notes](docs/day02-notes.md)
 
-- Day 3: Validation layer with 4 checks and severity levels; caught all 23 planted issues.
+- Day 3: Validation layer with 4 checks and severity levels; caught all 23 planted issues. [Notes](docs/day03-notes.md)
+
+- Day 4: Cleaning pipeline producing a processed layer (deduplication, type conversion, UTC timestamps, derived latency); reconciled 170 → 165 rows. [Notes](docs/day04-notes.md)
