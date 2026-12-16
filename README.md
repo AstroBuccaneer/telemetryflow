@@ -17,3 +17,5 @@ A satellite telemetry data engineering pipeline built with Python, pandas and Po
 - Day 7: Pipeline orchestration script with run tracking, per-step metrics, and data quality issues stored in PostgreSQL; failure handling verified. [Notes](docs/day07-notes.md)
 
 - Day 8: Operational alerting with thresholds, escalation, alert grouping, and silent-satellite detection; all planted scenarios detected. [Notes](docs/day08-notes.md)
+
+- Day 9: SQL analytics using JOINs, window functions (LAG), CTEs, DISTINCT ON, time bucketing, and HAVING. [Notes](docs/day09-notes.md)
