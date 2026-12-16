@@ -13,3 +13,5 @@ A satellite telemetry data engineering pipeline built with Python, pandas and Po
 - Day 5: PostgreSQL schema with raw and processed layers, enforced by CHECK, FOREIGN KEY, and composite PRIMARY KEY constraints. [Notes](docs/day05-notes.md)
 
 - Day 6: Python loader into PostgreSQL using transactions, upserts, and parameterized queries; idempotent reloads verified. [Notes](docs/day06-notes.md)
+
+- Day 7: Pipeline orchestration script with run tracking, per-step metrics, and data quality issues stored in PostgreSQL; failure handling verified. [Notes](docs/day07-notes.md)
