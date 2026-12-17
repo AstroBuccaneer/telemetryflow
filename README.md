@@ -21,3 +21,5 @@ A satellite telemetry data engineering pipeline built with Python, pandas and Po
 - Day 9: SQL analytics using JOINs, window functions (LAG), CTEs, DISTINCT ON, time bucketing, and HAVING. [Notes](docs/day09-notes.md)
 
 - Day 10: Streamlit monitoring dashboard with KPIs, alerts, telemetry trends, fleet status, pipeline health, and data quality. [Notes](docs/day10-notes.md) · [Dashboard (PDF)](docs/images/dashboard.pdf)
+
+- Day 11: Apache Airflow DAG scheduling the pipeline hourly with retries and a data quality gate. [Notes](docs/day11-notes.md)
